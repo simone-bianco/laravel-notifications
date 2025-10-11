@@ -1,18 +1,20 @@
 {
   "name": "simone-bianco/laravel-notifications",
   "version": "1.0.0",
-  "description": "A Laravel package to manage notifications with multiple channels.",
+  "description": "A Laravel package to manage notifications with database channel and optional broadcasting support.",
   "type": "library",
   "license": "MIT",
   "authors": [
     {"name": "Simone Bianco"}
   ],
   "require": {
-      "php": ">=8.3",
+      "php": ">=8.4",
       "illuminate/support": "^12.0",
-      "illuminate/validation": "^12.0",
+      "illuminate/notifications": "^12.0",
+      "illuminate/database": "^12.0",
       "illuminate/console": "^12.0",
-      "illuminate/cache": "^12.0",
+      "illuminate/broadcasting": "^12.0",
+      "spatie/laravel-data": "^4.17",
       "spatie/laravel-package-tools": "^1.92"
   },
   "require-dev": {
@@ -34,8 +36,11 @@
   "extra": {
     "laravel": {
       "providers": [
-        "LaravelNotificationsServiceProvider"
-      ]
+        "SimoneBianco\\LaravelNotifications\\LaravelNotificationsServiceProvider"
+      ],
+      "aliases": {
+        "NotificationService": "SimoneBianco\\LaravelNotifications\\Facades\\NotificationService"
+      }
     }
   },
   "minimum-stability": "stable",

@@ -16,10 +16,25 @@ class TestCase extends Orchestra
 
     protected function getEnvironmentSetUp($app): void
     {
-        // Setup default configuration
-        $app['config']->set('laravel-notifications.notifications_path', 'tests/fixtures/notifications');
-        $app['config']->set('laravel-notifications.cache_enabled', true);
-        $app['config']->set('laravel-notifications.cache_ttl', 3600);
+        // Setup default database to use sqlite :memory:
+        $app['config']->set('database.default', 'testbench');
+        $app['config']->set('database.connections.testbench', [
+            'driver' => 'sqlite',
+            'database' => ':memory:',
+            'prefix' => '',
+        ]);
+
+        // Setup broadcasting
+        $app['config']->set('broadcasting.default', 'null');
+
+        // Setup notifications config
+        $app['config']->set('laravel-notifications.broadcasting_enabled', false);
+        $app['config']->set('laravel-notifications.channels', ['database']);
+    }
+
+    protected function defineDatabaseMigrations(): void
+    {
+        $this->loadMigrationsFrom(__DIR__.'/../database/migrations');
     }
 }
 
